@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claramed • Triagem e Agenda Clínica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-slate-950 text-lg">+</div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Claramed Clínica</h1>
+          <p class="text-xs text-slate-400">Triagem Inteligente & Gestão Multi-Unidade</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="clinica-select" class="text-xs text-slate-400 uppercase tracking-wider">Unidade:</label>
+        <select id="clinica-select" class="bg-slate-800 border border-slate-700 text-sm rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:border-sky-500">
+          <option value="1">Clínica 1 — Unidade Centro</option>
+          <option value="2">Clínica 2 — Unidade Zona Sul</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 h-fit">
+      <h2 class="text-base font-semibold text-sky-400 mb-1">Recepção • Novo Agendamento</h2>
+      <p class="text-xs text-slate-400 mb-6">Bloqueio automático de horários repetidos e triagem por sintomas.</p>
+
+      <form id="form-consulta" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Nome do Paciente</label>
+          <input type="text" id="paciente_nome" required placeholder="Ex: Carlos Eduardo"
+            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">CPF</label>
+            <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Horário</label>
+            <input type="time" id="horario" required
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Relato de Sintomas</label>
+          <textarea id="sintomas" rows="3" required placeholder="Ex: Dor no peito e falta de ar há 30 minutos..."
+            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-2.5 rounded-lg text-sm transition cursor-pointer">
+          Agendar e Classificar Triagem
+        </button>
+      </form>
+
+      <div id="feedback" class="hidden mt-4 p-3 rounded-lg text-xs font-medium"></div>
+    </section>
+
+    <section class="lg:col-span-7">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-100">Painel Médico • Fila do Dia</h2>
+          <p class="text-xs text-slate-400">Ordenada automaticamente por risco clínico</p>
+        </div>
+        <span id="contador-fila" class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">0 pacientes</span>
+      </div>
+
+      <div id="lista-consultas" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
